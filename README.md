@@ -9,10 +9,12 @@ Never put keys, tokens or anything else secret here: **this repository is public
 
 ## Using it in a site
 
-```jsonc
-// package.json
-"dependencies": { "oatmeal-shared": "github:Oatmeal-Farm-Network/oatmeal-shared#v1.0.0" }
+```sh
+npm install https://codeload.github.com/Oatmeal-Farm-Network/oatmeal-shared/tar.gz/refs/tags/v1.0.0
 ```
+
+Use the tarball address, not `github:...`: the sites' Docker builds have no git or SSH, and the
+lockfile pins the download by checksum.
 
 ```js
 // vite.config.js: serve it as source, so Vite fills in import.meta.env.VITE_* and compiles the JSX
@@ -48,5 +50,5 @@ export * from 'oatmeal-shared/sizedImage';
 
 1. Change the file here and run `npm test`.
 2. Tag a new version (`git tag v1.0.1 && git push --tags`).
-3. Move each site's `package.json` to the new tag. A site keeps the version it pins until it is moved,
+3. Move each site to the new tag (run the npm install above with the new version). A site keeps the version it pins until it is moved,
    so one site can't be broken by another site's change.
