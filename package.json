@@ -1,12 +1,14 @@
 {
   "name": "oatmeal-shared",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Procedures shared by the Oatmeal websites (Oatmeal Farm Network, Oatmeal Farmers Market, TheOatmealGroup, Oatmeal Events, Oatmeal ERP, OatSense).",
   "type": "module",
   "sideEffects": [
     "./src/authFetch.js"
   ],
   "exports": {
+    "./AccountContext": "./src/AccountContext.jsx",
+    "./LanguageContext": "./src/LanguageContext.jsx",
     "./authFetch": "./src/authFetch.js",
     "./authHeaders": "./src/authHeaders.js",
     "./emailFromLink": "./src/emailFromLink.js",
@@ -26,7 +28,9 @@
   ],
   "peerDependencies": {
     "dompurify": ">=3",
-    "react": ">=18"
+    "i18next": ">=23",
+    "react": ">=18",
+    "react-router-dom": ">=6"
   },
   "scripts": {
     "test": "node --test test/helpers.test.mjs"

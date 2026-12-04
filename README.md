@@ -33,6 +33,8 @@ export * from 'oatmeal-shared/sizedImage';
 
 | Module | What it does | Site setting |
 |---|---|---|
+| `AccountContext` | `AccountProvider` / `useAccount()`: the signed-in member's businesses and the chosen one | |
+| `LanguageContext` | `LanguageProvider` / `useLanguage()`, `LANGUAGES` | The site's file imports its own `./i18n.js` first |
 | `authFetch` | Adds the signed-in user's token to every request to our own APIs; `authHeadersFor(url)` | `signOutWhenApiChanges('ofm_api')` (Oatmeal Farmers Market) |
 | `authHeaders` | `authHeaders()`: the bearer header, empty when signed out | |
 | `emailFromLink` | The email address carried by an account link | |
