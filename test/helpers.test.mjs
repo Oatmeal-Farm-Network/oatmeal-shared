@@ -24,3 +24,14 @@ test('emailFromLink takes only something shaped like an address', () => {
   assert.equal(emailFromLink(new URLSearchParams({ email: 'not an email' })), '');
   assert.equal(emailFromLink(new URLSearchParams({})), '');
 });
+
+test('readSession and signOut use the shared sign-in keys', async () => {
+  const store = new Map();
+  globalThis.localStorage = { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) };
+  const { readSession, signOut } = await import('../src/session.js');
+  assert.equal(readSession(), null);
+  localStorage.setItem('access_token', 't'); localStorage.setItem('people_id', '7'); localStorage.setItem('first_name', 'Ann');
+  assert.deepEqual(readSession(), { firstName: 'Ann', peopleId: '7' });
+  signOut();
+  assert.equal(readSession(), null);
+});

@@ -44,6 +44,7 @@ export * from 'oatmeal-shared/sizedImage';
 | `pricingData` | Plan catalog for /pricing and sign-up | `makeLoadCatalog('ofn' \| 'ofm')` |
 | `resetPasswordPath` | Where "Reset your password" goes | |
 | `safeNext` | A safe `?next=` address after sign-in | |
+| `session` | `readSession()` (who is signed in) and `signOut()`, for the smaller sites' own headers and menus | |
 | `SiteSwitcher` | The Oatmeal sites band and the /install page | `setThisSite('ofm')` |
 | `sizedImage` | Business logos at the size they are shown | |
 | `useIsLoggedIn` | Hook: is someone signed in | |
