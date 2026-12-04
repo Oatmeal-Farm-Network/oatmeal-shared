@@ -1,0 +1,36 @@
+{
+  "name": "oatmeal-shared",
+  "version": "1.0.0",
+  "description": "Procedures shared by the Oatmeal websites (Oatmeal Farm Network, Oatmeal Farmers Market, TheOatmealGroup, Oatmeal Events, Oatmeal ERP, OatSense).",
+  "type": "module",
+  "sideEffects": [
+    "./src/authFetch.js"
+  ],
+  "exports": {
+    "./authFetch": "./src/authFetch.js",
+    "./authHeaders": "./src/authHeaders.js",
+    "./emailFromLink": "./src/emailFromLink.js",
+    "./imageAlt": "./src/imageAlt.js",
+    "./moneyFormat": "./src/moneyFormat.js",
+    "./packageDisplay": "./src/packageDisplay.js",
+    "./pricingData": "./src/pricingData.js",
+    "./resetPasswordPath": "./src/resetPasswordPath.js",
+    "./safeNext": "./src/safeNext.js",
+    "./SiteSwitcher": "./src/SiteSwitcher.jsx",
+    "./sizedImage": "./src/sizedImage.js",
+    "./useIsLoggedIn": "./src/useIsLoggedIn.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "dompurify": ">=3",
+    "react": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/helpers.test.mjs"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
