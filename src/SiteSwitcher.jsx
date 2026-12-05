@@ -9,6 +9,15 @@ import iconEvents from './icons/events.png';
 import iconHv from './icons/hv.png';
 import iconGroup from './icons/group.png';
 import iconAi from './icons/ai.png';
+// The band shows them at 20px: 60px copies (3x, lossless) instead of the 96px ones, about 90KB less on every page.
+import iconOfnSmall from './icons/ofn-60.webp';
+import iconOfmSmall from './icons/ofm-60.webp';
+import iconErpSmall from './icons/erp-60.webp';
+import iconOatsenseSmall from './icons/oatsense-60.webp';
+import iconEventsSmall from './icons/events-60.webp';
+import iconHvSmall from './icons/hv-60.webp';
+import iconGroupSmall from './icons/group-60.webp';
+import iconAiSmall from './icons/ai-60.webp';
 
 // The Oatmeal sites, linked together across the very top of every page.
 //
@@ -27,24 +36,25 @@ import iconAi from './icons/ai.png';
 // may refuse to show its images on another site). Header.jsx pins the band and the header together.
 export const SITES = [
   { key: 'ofn', label: 'Oatmeal Farm Network', short: 'Farm Network', href: 'https://oatmealfarmnetwork.com',
-    icon: iconOfn, about: 'Farm, livestock and food-network tools for independent growers.' },
+    icon: iconOfn, iconSmall: iconOfnSmall, about: 'Farm, livestock and food-network tools for independent growers.' },
   { key: 'ofm', label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
-    icon: iconOfm, about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
+    icon: iconOfm, iconSmall: iconOfmSmall, about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
   // Every Oatmeal site is on the band, each a working link (owner, 2026-12-05). `noApp`: the site has no app to
   // install yet, so /install doesn't offer it; take it off once the site has a manifest and an /install page.
-  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', noApp: true, icon: iconErp,
+  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', noApp: true, icon: iconErp, iconSmall: iconErpSmall,
     about: 'Work orders, equipment, safety and KPIs for farms and food businesses.' },
-  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', noApp: true, icon: iconOatsense,
+  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', noApp: true, icon: iconOatsense, iconSmall: iconOatsenseSmall,
     about: 'Precision agriculture: fields, sensors, weather and crop health.' },
-  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', noApp: true, icon: iconEvents,
+  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', noApp: true, icon: iconEvents, iconSmall: iconEventsSmall,
     about: 'Shows, auctions, workshops and farm events.' },
   { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', noApp: true,
-    icon: iconHv, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
-  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup,
+    icon: iconHv, iconSmall: iconHvSmall, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
+  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup, iconSmall: iconGroupSmall,
     about: 'The company behind the Oatmeal sites.' },
   // Sits at the right-hand end of the band. `short` is shown on phones, where the full names do not fit.
-  { key: 'ai', label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmeal-ai.com',
-    icon: iconAi, about: 'AI agents and decision tools for small and medium farms.' },
+  { key: 'ai', label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmealai.tech',
+    // oatmeal-ai.com redirects to oatmealai.tech: link it directly.
+    icon: iconAi, iconSmall: iconAiSmall, about: 'AI agents and decision tools for small and medium farms.' },
 ];
 const APP_SITES = SITES.filter(s => !s.noApp);
 const GREEN = '#3D6B34';
@@ -54,7 +64,7 @@ const FONT = 'Montserrat, sans-serif';
 
 // Only on our own sites. Customer websites on their own domain, if they ever render
 // this header, must not show Oatmeal's links.
-const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup|oatmealhost)\.com|oatsense\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
+const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup|oatmealhost)\.com|oatsense\.tech|oatmealai\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
 
 let THIS_SITE = 'ofn';
 /** Which site this build is, for hosts the band does not recognise (a local dev server). */
@@ -65,7 +75,7 @@ export function currentSite() {
     const h = window.location.hostname;
     if (/^holiday\.|oatmealholidayvillage/i.test(h)) return 'hv';
     if (/oatmealfarmersmarket/i.test(h)) return 'ofm';
-    if (/oatmeal-ai/i.test(h)) return 'ai';
+    if (/oatmeal-ai|oatmealai/i.test(h)) return 'ai';
     if (/oatmealfarmnetwork/i.test(h)) return 'ofn';
     if (/oatmealerp/i.test(h)) return 'erp';
     if (/oatsense/i.test(h)) return 'oatsense';
@@ -137,7 +147,7 @@ function Band() {
   // out logos ... I like the favicon followed by the name"). The full name is the tooltip. Phones show only the
   // icons, plus the name of the site you are on. The current site is bold and not a link.
   const name = (s, current) => <span className={current ? '' : 'hidden min-[1100px]:inline'}>{s.short}</span>;
-  const icon = s => <img src={s.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0 rounded" />;
+  const icon = s => <img src={s.iconSmall || s.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0 rounded" />;
   const item = (s, extra = '') => s.key === here ? (
     <span key={s.key} className={`flex shrink-0 items-center gap-1 font-bold text-black ${extra}`} aria-current="page" title={s.label}>
       {icon(s)}{name(s, true)}
