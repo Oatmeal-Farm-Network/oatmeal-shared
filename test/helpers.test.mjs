@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { safeNext } from '../src/safeNext.js';
 import { dollarAmount } from '../src/moneyFormat.js';
 import { emailFromLink } from '../src/emailFromLink.js';
+import { catalogForSite, isOfmProfile } from '../src/pricingData.js';
 
 test('safeNext follows only paths on this site', () => {
   assert.equal(safeNext('/account'), '/account');
@@ -46,4 +47,18 @@ test('one plan set for every type: detected from the families offered, titled by
   assert.equal(planTitle({ TierKey: 'community', PackageName: 'Farm Basic' }, true), 'Community');
   assert.equal(planTitle({ TierKey: 'community', PackageName: 'Farm Basic' }, false), 'Farm Basic');
   assert.equal(planTitle({ TierKey: null, PackageName: 'Lone Ranch Custom' }, true), 'Lone Ranch Custom');
+});
+
+test('plan groups: OFM keeps its own families, OFN the rest', () => {
+  assert.ok(isOfmProfile('ofm') && isOfmProfile('ofm_farms') && isOfmProfile('OFM_stores'));
+  assert.ok(!isOfmProfile('farms') && !isOfmProfile('ofmx') && !isOfmProfile(null));
+  const rows = (keys) => keys.map(k => ({ ProfileKey: k }));
+  const c = { profiles: rows(['farms', 'ofm_farms', 'food', 'ofm']), plans: rows(['farms', 'ofm_farms']), access: [] };
+  const keys = (x) => x.profiles.map(r => r.ProfileKey);
+  assert.deepEqual(keys(catalogForSite(c, 'ofm')), ['ofm_farms', 'ofm']);
+  assert.deepEqual(catalogForSite(c, 'ofm').plans.map(r => r.ProfileKey), ['ofm_farms']);
+  assert.deepEqual(keys(catalogForSite(c, 'ofn')), ['farms', 'food']);
+  // before any OFM plans exist, OFM shows the whole catalog as before
+  const none = { profiles: rows(['farms']), plans: [], access: [] };
+  assert.equal(catalogForSite(none, 'ofm'), none);
 });
