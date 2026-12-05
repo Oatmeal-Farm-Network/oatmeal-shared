@@ -146,8 +146,9 @@ function Band() {
   const here = currentSite();
   // Each site's icon followed by its short name, all in colour and every one a link (owner, 2026-12-05: "no greyed
   // out logos ... I like the favicon followed by the name"). The full name is the tooltip. Phones show only the
-  // icons, plus the name of the site you are on. The current site is bold and not a link.
-  const name = (s, current) => <span className={current ? '' : 'hidden min-[1100px]:inline'}>{s.short}</span>;
+  // icons, plus the name of the site you are on; so do screens under 1280px, where nine names no longer fit
+  // (Over The Fence Social made it nine). The current site is bold and not a link.
+  const name = (s, current) => <span className={current ? '' : 'hidden min-[1280px]:inline'}>{s.short}</span>;
   const icon = s => <img src={s.iconSmall || s.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0 rounded" />;
   const item = (s, extra = '') => s.key === here ? (
     <span key={s.key} className={`flex shrink-0 items-center gap-1 font-bold text-black ${extra}`} aria-current="page" title={s.label}>
@@ -163,7 +164,7 @@ function Band() {
   );
   return (
     <div className="w-full bg-white border-b border-gray-200 px-5 md:px-8" role="navigation" aria-label="Oatmeal sites">
-      <div className="max-w-[1400px] mx-auto h-8 flex items-center gap-2 min-[1100px]:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
+      <div className="max-w-[1400px] mx-auto h-8 flex items-center gap-2 min-[1280px]:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
         {SITES.map(s => item(s, s.key === 'ai' ? 'ml-auto' : ''))}
       </div>
     </div>
