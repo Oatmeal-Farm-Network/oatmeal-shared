@@ -40,7 +40,7 @@ const SITES = [
 const OPEN_SITES = SITES.filter(s => !s.construction);
 const UNDER_CONSTRUCTION = 'Under construction';
 const GREEN = '#3D6B34';
-// The band looks exactly as it does on oatmealai.tech: Montserrat, 14px (13px on phones), 18px apart,
+// The band looks exactly as it does on oatmealai.tech: Montserrat, 14px (13px on phones), 14px apart (18px before the under-construction sites joined it),
 // in a 1200px row with 16px at each side. The page's own font is not used.
 const FONT = 'Montserrat, sans-serif';
 
@@ -138,7 +138,7 @@ function Band() {
   );
   return (
     <div className="w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal sites">
-      <div className="max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-[18px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
+      <div className="max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-[14px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
         {SITES.map(s => item(s, s.key === 'ai' ? 'ml-auto' : ''))}
       </div>
     </div>
