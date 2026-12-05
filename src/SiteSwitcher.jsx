@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { nameThisTab, openSite, tabName } from './siteTabs.js';
+import { nameThisTab, openSite, tabName, isOwnHost, siteForHost } from './siteTabs.js';
 // Every site's icon ships in this package (owner, 2026-12-05: icons for all the sites on the band), so each
 // site's build includes the same set and nothing has to be copied into each site's public/ folder any more.
 import iconOfn from './icons/ofn.png';
@@ -8,6 +8,7 @@ import iconErp from './icons/erp.png';
 import iconOatsense from './icons/oatsense.png';
 import iconEvents from './icons/events.png';
 import iconHv from './icons/hv.png';
+import iconOtf from './icons/otf.png';
 import iconGroup from './icons/group.png';
 import iconAi from './icons/ai.png';
 // The band shows them at 20px: 60px copies (3x, lossless) instead of the 96px ones, about 90KB less on every page.
@@ -17,6 +18,7 @@ import iconErpSmall from './icons/erp-60.webp';
 import iconOatsenseSmall from './icons/oatsense-60.webp';
 import iconEventsSmall from './icons/events-60.webp';
 import iconHvSmall from './icons/hv-60.webp';
+import iconOtfSmall from './icons/otf-60.webp';
 import iconGroupSmall from './icons/group-60.webp';
 import iconAiSmall from './icons/ai-60.webp';
 
@@ -51,6 +53,9 @@ export const SITES = [
     about: 'Shows, auctions, workshops and farm events.' },
   { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', noApp: true,
     icon: iconHv, iconSmall: iconHvSmall, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
+  // The social network for the food system (owner, 2026-12-05: Over The Fence Social on the band on every site).
+  { key: 'otf', label: 'Over The Fence Social', short: 'Over The Fence', href: 'https://overthefence.social', noApp: true,
+    icon: iconOtf, iconSmall: iconOtfSmall, about: 'The social network for the food system: farmers, chefs and food businesses.' },
   { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup, iconSmall: iconGroupSmall,
     about: 'The company behind the Oatmeal sites.' },
   // Sits at the right-hand end of the band. `short` is shown on phones, where the full names do not fit.
@@ -64,9 +69,7 @@ const GREEN = '#3D6B34';
 // bar, the 1400px limit on the row inside it), so the band's text lines up with every site's header (owner, 2026-12-05); the page's own font is not used.
 const FONT = 'Montserrat, sans-serif';
 
-// Only on our own sites. Customer websites on their own domain, if they ever render
-// this header, must not show Oatmeal's links.
-const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup|oatmealhost)\.com|oatsense\.tech|oatmealai\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
+// Which hosts are ours, and which site each is: siteTabs.js (isOwnHost, siteForHost).
 
 let THIS_SITE = 'ofn';
 /** Which site this build is, for hosts the band does not recognise (a local dev server). */
@@ -74,16 +77,7 @@ export function setThisSite(key) { THIS_SITE = key; }
 
 export function currentSite() {
   try {
-    const h = window.location.hostname;
-    if (/^holiday\.|oatmealholidayvillage/i.test(h)) return 'hv';
-    if (/oatmealfarmersmarket/i.test(h)) return 'ofm';
-    if (/oatmeal-ai|oatmealai/i.test(h)) return 'ai';
-    if (/oatmealfarmnetwork/i.test(h)) return 'ofn';
-    if (/oatmealerp/i.test(h)) return 'erp';
-    if (/oatsense/i.test(h)) return 'oatsense';
-    if (/oatmealevents/i.test(h)) return 'events';
-    if (/theoatmealgroup|oatmealhost/i.test(h)) return 'group';
-    return THIS_SITE;
+    return siteForHost(window.location.hostname, THIS_SITE);
   } catch {
     return THIS_SITE;
   }
@@ -133,7 +127,7 @@ const BAND_HEIGHT = '33px';   // h-8 plus the bottom border
 export default function SiteSwitcher() {
   let host = '';
   try { host = window.location.hostname; } catch { /* no window */ }
-  const shown = OWN_HOST.test(host);
+  const shown = isOwnHost(host);
   const app = shown && inApp();
   // The signed-in layout fixes the header to the top and places everything below it by a pixel offset; tell it
   // how tall the band is so those places move down by the same amount (see AppShell.jsx).

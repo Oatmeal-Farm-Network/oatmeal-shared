@@ -111,3 +111,17 @@ test('nameThisTab names the tab after its site, but keeps a name another page ga
   const b = { name: 'oatmeal-site-ofm' }; nameThisTab('ofn', b); assert.equal(b.name, 'oatmeal-site-ofn');
   const c = { name: 'checkout-window' }; nameThisTab('ofn', c); assert.equal(c.name, 'checkout-window');
 });
+
+test('siteForHost and isOwnHost: Over The Fence Social, on its own domain and under OFN', async () => {
+  const { siteForHost, isOwnHost } = await import('../src/siteTabs.js');
+  assert.equal(siteForHost('overthefence.social', 'ofn'), 'otf');
+  assert.equal(siteForHost('www.overthefence.social', 'ofn'), 'otf');
+  assert.equal(siteForHost('social.oatmealfarmnetwork.com', 'ofn'), 'otf');
+  assert.equal(siteForHost('oatmealfarmnetwork.com', 'x'), 'ofn');
+  assert.equal(siteForHost('www.oatmealholidayvillage.com', 'x'), 'hv');
+  assert.equal(siteForHost('oatmealfarmersmarket.com', 'x'), 'ofm');
+  assert.equal(siteForHost('localhost', 'ofm'), 'ofm');
+  assert.ok(isOwnHost('overthefence.social') && isOwnHost('www.overthefence.social') && isOwnHost('social.oatmealfarmnetwork.com'));
+  assert.ok(isOwnHost('oatmealai.tech') && isOwnHost('localhost'));
+  assert.ok(!isOwnHost('overthefence.social.evil.example') && !isOwnHost('customerfarm.com') && !isOwnHost(''));
+});

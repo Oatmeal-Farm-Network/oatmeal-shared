@@ -36,3 +36,28 @@ export function openSite(e, site, win = typeof window !== 'undefined' ? window :
   try { tab.focus(); } catch { /* ignore */ }
   return fresh ? 'opened' : 'switched';
 }
+
+// Which Oatmeal site a host name belongs to, and whether it is one of ours at all. Here rather than in
+// SiteSwitcher.jsx so they can be tested without a browser.
+
+// Only on our own sites. Customer websites on their own domain, if they ever render
+// this header, must not show Oatmeal's links.
+const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup|oatmealhost)\.com|oatsense\.tech|oatmealai\.tech|overthefence\.social)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
+
+export const isOwnHost = (host) => OWN_HOST.test(host || '');
+
+/** The site key for a host name, or `fallback` for a host no rule matches (a local dev server). */
+export function siteForHost(host, fallback) {
+  const h = host || '';
+  if (/^holiday\.|oatmealholidayvillage/i.test(h)) return 'hv';
+  // Over The Fence Social also answers on social.oatmealfarmnetwork.com: before the OFN rule.
+  if (/overthefence|^social\.oatmealfarmnetwork/i.test(h)) return 'otf';
+  if (/oatmealfarmersmarket/i.test(h)) return 'ofm';
+  if (/oatmeal-ai|oatmealai/i.test(h)) return 'ai';
+  if (/oatmealfarmnetwork/i.test(h)) return 'ofn';
+  if (/oatmealerp/i.test(h)) return 'erp';
+  if (/oatsense/i.test(h)) return 'oatsense';
+  if (/oatmealevents/i.test(h)) return 'events';
+  if (/theoatmealgroup|oatmealhost/i.test(h)) return 'group';
+  return fallback;
+}
