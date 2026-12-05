@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 // site's build includes the same set and nothing has to be copied into each site's public/ folder any more.
 import iconOfn from './icons/ofn.png';
 import iconOfm from './icons/ofm.png';
-import iconErp from './icons/erp.svg';
+import iconErp from './icons/erp.png';
 import iconOatsense from './icons/oatsense.png';
 import iconEvents from './icons/events.png';
 import iconHv from './icons/hv.png';

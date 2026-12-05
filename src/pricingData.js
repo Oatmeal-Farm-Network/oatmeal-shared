@@ -2,7 +2,7 @@
 // One account, one subscription: a business picks every profile that
 // describes it and one tier; the price is the highest among its profiles at
 // that tier (the backend charges the same way).
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const API_URL = import.meta.env?.VITE_API_URL || 'http://127.0.0.1:8000';
 
 // The 2026-12 ladder (Community, Starter, Growth, Professional; Enterprise is contact sales) with
 // the earlier Essential and Pro beside the tiers they become. Only tiers that have plans are offered
@@ -32,14 +32,17 @@ export const money = (n) =>
 // One plan per site (owner, 2026-12-04). Oatmeal Farmers Market ('ofm') sells only its own plans
 // (profile 'ofm', selling to the public); until those exist its catalog is shown as it comes.
 // Oatmeal Farm Network ('ofn') sells the business-to-business plans and leaves the 'ofm' ones out.
-const OFM_PROFILE = 'ofm';
+// Oatmeal Farmers Market's plan families: the single 'ofm' set, and each plan group's 'ofm_<group>'
+// (owner, 2026-12-04: plans by business type, combined into groups; app/plan_groups.py in the OFN backend).
+export const isOfmProfile = (key) => /^ofm(_|$)/i.test(String(key || ''));
+
 export function catalogForSite(c, site) {
+  const ofmRow = (row) => isOfmProfile(row.ProfileKey);
   if (site === 'ofm') {
-    if (!(c.profiles || []).some(p => p.ProfileKey === OFM_PROFILE)) return c;
-    const keep = (row) => row.ProfileKey === OFM_PROFILE;
-    return { ...c, profiles: c.profiles.filter(keep), plans: (c.plans || []).filter(keep), access: (c.access || []).filter(keep) };
+    if (!(c.profiles || []).some(ofmRow)) return c;
+    return { ...c, profiles: c.profiles.filter(ofmRow), plans: (c.plans || []).filter(ofmRow), access: (c.access || []).filter(ofmRow) };
   }
-  const keep = (row) => row.ProfileKey !== OFM_PROFILE;
+  const keep = (row) => !ofmRow(row);
   return { ...c, profiles: (c.profiles || []).filter(keep), plans: (c.plans || []).filter(keep), access: (c.access || []).filter(keep) };
 }
 
