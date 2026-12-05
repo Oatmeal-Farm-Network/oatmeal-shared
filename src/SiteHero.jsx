@@ -20,9 +20,11 @@ const INK = '#2c2c2c';
 const MUTED = '#6b6b6b';
 
 function Action({ a, primary, accent, LinkComponent }) {
-  const cls = 'oat-btn-text inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm font-bold no-underline hover:opacity-90 transition';
+  // Both 48px tall, as OFN's button: the filled one has no border (py-3.5), the outlined one has a
+  // 2px border and 2px less padding (py-3).
+  const cls = `oat-btn-text inline-flex items-center justify-center rounded-full px-8 ${primary ? 'py-3.5' : 'py-3'} text-sm font-bold no-underline hover:opacity-90 transition`;
   const style = primary
-    ? { background: accent, color: '#ffffff', border: `2px solid ${accent}` }
+    ? { background: accent, color: '#ffffff', border: 'none' }
     : { background: 'transparent', color: accent, border: `2px solid ${accent}` };
   if (a.onClick) return <button type="button" onClick={a.onClick} className={cls} style={style}>{a.label}</button>;
   if (a.href || !LinkComponent) return <a href={a.href || a.to} className={cls} style={style}>{a.label}</a>;
