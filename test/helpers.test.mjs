@@ -35,3 +35,15 @@ test('readSession and signOut use the shared sign-in keys', async () => {
   signOut();
   assert.equal(readSession(), null);
 });
+
+test('one plan set for every type: detected from the families offered, titled by tier', async () => {
+  const { isOneSetForEveryType, planTitle } = await import('../src/packageDisplay.js');
+  assert.equal(isOneSetForEveryType({ profiles: ['ofn'] }), true);
+  assert.equal(isOneSetForEveryType({ profiles: ['ofm'] }), true);
+  assert.equal(isOneSetForEveryType({ profiles: ['food'] }), false);
+  assert.equal(isOneSetForEveryType({ profiles: [] }), false);
+  assert.equal(isOneSetForEveryType(null), false);
+  assert.equal(planTitle({ TierKey: 'community', PackageName: 'Farm Basic' }, true), 'Community');
+  assert.equal(planTitle({ TierKey: 'community', PackageName: 'Farm Basic' }, false), 'Farm Basic');
+  assert.equal(planTitle({ TierKey: null, PackageName: 'Lone Ranch Custom' }, true), 'Lone Ranch Custom');
+});

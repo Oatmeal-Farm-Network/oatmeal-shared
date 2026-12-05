@@ -66,6 +66,17 @@ const adBullets = (p) => {
 export const NEW_PLAN_TIERS = new Set(['starter', 'growth', 'professional']);
 export const hasNewPlans = (packages) => (packages || []).some(p => NEW_PLAN_TIERS.has(p.TierKey));
 export const listingBullets = (p) => [{ key: 'sites', text: PUBLIC_SITES_LINE }, ...allowanceBullets(p), ...adBullets(p)];
+// One set of four plans per website for every type of business (owner, 2026-12-04): Oatmeal Farm Network's
+// plans are family 'ofn', Oatmeal Farmers Market's 'ofm'. /signup-options names the families a type is offered
+// ("profiles"); when that is just one of these, every type sees the same plans and a page needs no type picker.
+export const ONE_SET_PROFILES = new Set(['ofn', 'ofm']);
+export const isOneSetForEveryType = (options) => {
+  const ps = options?.profiles || [];
+  return ps.length === 1 && ONE_SET_PROFILES.has(ps[0]);
+};
+const TIER_TITLES = { community: 'Community', starter: 'Starter', growth: 'Growth', professional: 'Professional' };
+/** A plan's name on a page with one plan set for every type: its tier ("Community", not "Farm Basic"). */
+export const planTitle = (p, oneSet) => (oneSet && TIER_TITLES[p?.TierKey]) || p?.PackageName || '';
 // The 2026-12 paid tiers, whose blank shared allowance means unlimited. (Community is a tier name the
 // earlier plans use too, and the 2026-12 Community plan always has a number, so it is not here.)
 const SHARED_CAP_TIERS = new Set(['starter', 'growth', 'professional']);

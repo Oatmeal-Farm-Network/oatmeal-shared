@@ -1,6 +1,6 @@
 {
   "name": "oatmeal-shared",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Procedures shared by the Oatmeal websites (Oatmeal Farm Network, Oatmeal Farmers Market, TheOatmealGroup, Oatmeal Events, Oatmeal ERP, OatSense).",
   "type": "module",
   "sideEffects": [
@@ -37,5 +37,8 @@
     "test": "node --test test/helpers.test.mjs"
   },
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "dompurify": "^3.5.1"
+  }
 }
