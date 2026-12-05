@@ -1,6 +1,6 @@
 {
   "name": "oatmeal-shared",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Procedures shared by the Oatmeal websites (Oatmeal Farm Network, Oatmeal Farmers Market, TheOatmealGroup, Oatmeal Events, Oatmeal ERP, OatSense).",
   "type": "module",
   "sideEffects": [
