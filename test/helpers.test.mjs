@@ -62,3 +62,52 @@ test('plan groups: OFM keeps its own families, OFN the rest', () => {
   const none = { profiles: rows(['farms']), plans: [], access: [] };
   assert.equal(catalogForSite(none, 'ofm'), none);
 });
+
+// The band's links: switch to the tab already showing a site, else open it in a new tab (siteTabs.js).
+import { nameThisTab, openSite, tabName } from '../src/siteTabs.js';
+
+const click = (over = {}) => ({ button: 0, defaultPrevented: false, prevented: false, preventDefault() { this.prevented = true; }, ...over });
+const ofm = { key: 'ofm', href: 'https://oatmealfarmersmarket.com' };
+function fakeWindow(found) {
+  const calls = [];
+  return { calls, location: { href: 'https://oatmealfarmnetwork.com/' },
+    open(url, name) { calls.push([url, name]); return found; } };
+}
+
+test('openSite switches to the tab already showing the site, without loading anything in it', () => {
+  let focused = false;
+  const tab = { get location() { throw new Error('cross-origin'); }, focus() { focused = true; } };
+  const win = fakeWindow(tab); const e = click();
+  assert.equal(openSite(e, ofm, win), 'switched');
+  assert.deepEqual(win.calls, [['', 'oatmeal-site-ofm']]);
+  assert.ok(e.prevented && focused);
+});
+
+test('openSite opens the site in a new tab when none shows it, keeping this tab as its opener', () => {
+  const opener = {};
+  const tab = { location: { href: 'about:blank' }, opener, focus() {} };
+  const win = fakeWindow(tab);
+  assert.equal(openSite(click(), ofm, win), 'opened');
+  assert.equal(tab.location.href, 'https://oatmealfarmersmarket.com');
+  assert.equal(tab.opener, opener);  // dropping it made Chrome lose track of the tab (siteTabs.js)
+});
+
+test('openSite goes there in this tab when pop-ups are blocked', () => {
+  const win = fakeWindow(null);
+  assert.equal(openSite(click(), ofm, win), 'here');
+  assert.equal(win.location.href, 'https://oatmealfarmersmarket.com');
+});
+
+test('openSite leaves Ctrl-, Cmd-, Shift- and middle-clicks to the browser', () => {
+  for (const over of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }]) {
+    const win = fakeWindow({}); const e = click(over);
+    assert.equal(openSite(e, ofm, win), 'browser');
+    assert.equal(win.calls.length, 0); assert.equal(e.prevented, false);
+  }
+});
+
+test('nameThisTab names the tab after its site, but keeps a name another page gave it', () => {
+  const a = { name: '' }; nameThisTab('ofn', a); assert.equal(a.name, tabName('ofn'));
+  const b = { name: 'oatmeal-site-ofm' }; nameThisTab('ofn', b); assert.equal(b.name, 'oatmeal-site-ofn');
+  const c = { name: 'checkout-window' }; nameThisTab('ofn', c); assert.equal(c.name, 'checkout-window');
+});

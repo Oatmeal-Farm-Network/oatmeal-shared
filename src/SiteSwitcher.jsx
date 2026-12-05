@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { nameThisTab, openSite, tabName } from './siteTabs.js';
 // Every site's icon ships in this package (owner, 2026-12-05: icons for all the sites on the band), so each
 // site's build includes the same set and nothing has to be copied into each site's public/ folder any more.
 import iconOfn from './icons/ofn.png';
@@ -21,7 +22,8 @@ import iconAiSmall from './icons/ai-60.webp';
 
 // The Oatmeal sites, linked together across the very top of every page.
 //
-//   On the website: a slim band of links, plain links in the same tab.
+//   On the website: a slim band of links. Each opens its site in a tab of its own, or switches to the tab
+//     already showing that site (openSite).
 //   In an installed app: a ☰ "Oatmeal Apps" menu in the same place. Its links open a new
 //     window, so a phone that has the other Oatmeal app installed opens that app (each
 //     site's manifest asks for its links to open in its app: "handle_links": "preferred").
@@ -122,7 +124,11 @@ const apple = () => {
   try { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); } catch { return false; }
 };
 
+export { nameThisTab, openSite, tabName };
+
 const BAND_HEIGHT = '33px';   // h-8 plus the bottom border
+
+// Opening each site in its own tab, or switching to it: siteTabs.js.
 
 export default function SiteSwitcher() {
   let host = '';
@@ -133,6 +139,7 @@ export default function SiteSwitcher() {
   // how tall the band is so those places move down by the same amount (see AppShell.jsx).
   useEffect(() => {
     if (!shown) return undefined;
+    nameThisTab(currentSite());
     document.documentElement.style.setProperty('--switcher-h', BAND_HEIGHT);
     return () => document.documentElement.style.removeProperty('--switcher-h');
   }, [shown]);
@@ -153,7 +160,9 @@ function Band() {
       {icon(s)}{name(s, true)}
     </span>
   ) : (
-    <a key={s.key} href={s.href} title={s.label} aria-label={s.label}
+    // Its own tab: the one already showing that site, else a new one (openSite). Without JavaScript the named
+    // target still opens it in a tab of its own.
+    <a key={s.key} href={s.href} target={tabName(s.key)} onClick={e => openSite(e, s)} title={s.label} aria-label={s.label}
       className={`flex shrink-0 items-center gap-1 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>
       {icon(s)}{name(s)}
     </a>
