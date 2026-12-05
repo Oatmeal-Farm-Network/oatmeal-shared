@@ -1,4 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
+// Every site's icon ships in this package (owner, 2026-12-05: icons for all the sites on the band), so each
+// site's build includes the same set and nothing has to be copied into each site's public/ folder any more.
+import iconOfn from './icons/ofn.png';
+import iconOfm from './icons/ofm.png';
+import iconErp from './icons/erp.svg';
+import iconOatsense from './icons/oatsense.png';
+import iconEvents from './icons/events.png';
+import iconHv from './icons/hv.png';
+import iconGroup from './icons/group.png';
+import iconAi from './icons/ai.png';
 
 // The Oatmeal sites, linked together across the very top of every page.
 //
@@ -13,40 +23,40 @@ import React, { useEffect, useRef, useState } from 'react';
 // One copy for every site, in the oatmeal-shared package (a TypeScript copy is still in oatmeal_main
 // for oatmeal-ai.com; keep it in step). Each site calls setThisSite('ofm' | 'hv' ...) once: the site a
 // local dev server stands for ('ofn' when it doesn't).
-// The four apps' icons are copied into each site (public/images/oatmeal-apps/), since a site may
-// refuse to show its images on another site. Header.jsx pins the band and the header together.
+// The icons are imported from src/icons/ here, so each site's build serves them from its own origin (a site
+// may refuse to show its images on another site). Header.jsx pins the band and the header together.
 const SITES = [
   { key: 'ofn', label: 'Oatmeal Farm Network', short: 'Farm Network', href: 'https://oatmealfarmnetwork.com',
-    icon: '/images/oatmeal-apps/ofn.png', about: 'Farm, livestock and food-network tools for independent growers.' },
+    icon: iconOfn, about: 'Farm, livestock and food-network tools for independent growers.' },
   { key: 'ofm', label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
-    icon: '/images/oatmeal-apps/ofm.png', about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
+    icon: iconOfm, about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
   // Every Oatmeal site is on the band (owner, 2026-12-04), but all except Oatmeal Farm Network, Oatmeal Farmers
   // Market and Oatmeal-AI.com show as under construction: grey, 🚧, not a link, not offered for install. Take
   // `construction` off a site to open it. Under construction they show their short name, so the band fits a line.
-  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', construction: true,
+  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', construction: true, icon: iconErp,
     about: 'Work orders, equipment, safety and KPIs for farms and food businesses.' },
-  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', construction: true,
+  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', construction: true, icon: iconOatsense,
     about: 'Precision agriculture: fields, sensors, weather and crop health.' },
-  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', construction: true,
+  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', construction: true, icon: iconEvents,
     about: 'Shows, auctions, workshops and farm events.' },
   { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', construction: true,
-    icon: '/images/oatmeal-apps/hv.png', about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
-  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', construction: true,
+    icon: iconHv, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
+  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', construction: true, icon: iconGroup,
     about: 'The company behind the Oatmeal sites.' },
   // Sits at the right-hand end of the band. `short` is shown on phones, where the full names do not fit.
   { key: 'ai', label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmeal-ai.com',
-    icon: '/images/oatmeal-apps/ai.png', about: 'AI agents and decision tools for small and medium farms.' },
+    icon: iconAi, about: 'AI agents and decision tools for small and medium farms.' },
 ];
 const OPEN_SITES = SITES.filter(s => !s.construction);
 const UNDER_CONSTRUCTION = 'Under construction';
 const GREEN = '#3D6B34';
-// The band looks exactly as it does on oatmealai.tech: Montserrat, 14px (13px on phones), 14px apart (18px before the under-construction sites joined it),
+// The band looks exactly as it does on oatmealai.tech: Montserrat, 14px (13px on phones), 10px apart with each site's icon (18px before the under-construction sites, 14px before the icons),
 // in a 1200px row with 16px at each side. The page's own font is not used.
 const FONT = 'Montserrat, sans-serif';
 
 // Only on our own sites. Customer websites on their own domain, if they ever render
 // this header, must not show Oatmeal's links.
-const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup)\.com|oatsense\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
+const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup|oatmealhost)\.com|oatsense\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
 
 let THIS_SITE = 'ofn';
 /** Which site this build is, for hosts the band does not recognise (a local dev server). */
@@ -62,7 +72,7 @@ function currentSite() {
     if (/oatmealerp/i.test(h)) return 'erp';
     if (/oatsense/i.test(h)) return 'oatsense';
     if (/oatmealevents/i.test(h)) return 'events';
-    if (/theoatmealgroup/i.test(h)) return 'group';
+    if (/theoatmealgroup|oatmealhost/i.test(h)) return 'group';
     return THIS_SITE;
   } catch {
     return THIS_SITE;
@@ -125,20 +135,32 @@ export default function SiteSwitcher() {
 /** The website: one line of links. */
 function Band() {
   const here = currentSite();
-  const name = s => (s.construction ? <>{s.short}</>
-    : <><span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span></>);
+  // Each site's icon, then its short name (owner, 2026-12-05). With the icons, eight full names no longer fit one
+  // 1200px line, so the band uses the short names; the full name is the tooltip. On phones only the icons show,
+  // except for the site you are on.
+  const icon = (s, dim) => (
+    <img src={s.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0 rounded"
+      style={dim ? { filter: 'grayscale(1)', opacity: 0.55 } : undefined} />
+  );
+  const name = (s, current) => <span className={current ? '' : 'hidden sm:inline'}>{s.short}</span>;
   const item = (s, extra = '') => s.key === here ? (
-    <span key={s.key} className={`shrink-0 font-bold text-black ${extra}`} aria-current="true">{name(s)}</span>
+    <span key={s.key} className={`flex shrink-0 items-center gap-1 font-bold text-black ${extra}`} aria-current="true" title={s.label}>
+      {icon(s)}{name(s, true)}
+    </span>
   ) : s.construction ? (
-    <span key={s.key} className={`shrink-0 cursor-default text-gray-400 ${extra}`} title={`${s.label}: ${UNDER_CONSTRUCTION.toLowerCase()}`}>
-      {name(s)} <span aria-hidden="true">🚧</span><span className="sr-only"> ({UNDER_CONSTRUCTION.toLowerCase()})</span>
+    <span key={s.key} className={`flex shrink-0 cursor-default items-center gap-1 text-gray-400 ${extra}`} title={`${s.label}: ${UNDER_CONSTRUCTION.toLowerCase()}`}>
+      {icon(s, true)}{name(s)}<span className="hidden sm:inline" aria-hidden="true">🚧</span>
+      <span className="sr-only">{s.label} ({UNDER_CONSTRUCTION.toLowerCase()})</span>
     </span>
   ) : (
-    <a key={s.key} href={s.href} className={`shrink-0 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>{name(s)}</a>
+    <a key={s.key} href={s.href} title={s.label} aria-label={s.label}
+      className={`flex shrink-0 items-center gap-1 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>
+      {icon(s)}{name(s)}
+    </a>
   );
   return (
     <div className="w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal sites">
-      <div className="max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-[14px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
+      <div className="max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-2 sm:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
         {SITES.map(s => item(s, s.key === 'ai' ? 'ml-auto' : ''))}
       </div>
     </div>
@@ -181,7 +203,7 @@ function AppMenu() {
               </span>
             ) : s.construction ? (
               <span key={s.key} className="flex items-center gap-3 px-3 py-2.5 text-[15px] text-gray-400">
-                <span className="flex h-7 w-7 items-center justify-center" aria-hidden="true">🚧</span>{s.label}
+                <img src={s.icon} alt="" width="28" height="28" className="h-7 w-7 rounded-md" style={{ filter: 'grayscale(1)', opacity: 0.55 }} />{s.label}
                 <span className="ml-auto text-xs">{UNDER_CONSTRUCTION}</span>
               </span>
             ) : (
