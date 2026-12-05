@@ -19,7 +19,7 @@ export const SOCIAL_LINKS = [
 ];
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
-const headingStyle = { color: '#fff', marginTop: 0, marginBottom: '0.85rem' };
+const headingStyle = { color: '#fff', marginTop: '1.5rem', marginBottom: '0.85rem' };  // as on OFN: 24px above each column heading
 const linkClass = 'oat-footer-link block text-[0.8rem] leading-snug py-[0.12rem] no-underline hover:underline transition-colors';
 
 function FooterLink({ link, LinkComponent }) {
