@@ -55,8 +55,32 @@ export default function SiteFooter({
   startYear = 2023,
   extra = null,          // an optional last column (a newsletter sign-up, say)
   className = 'mt-12',
+  compact = false,       // signed-in pages: only the copyright line and links, as on OFN
 }) {
   const year = new Date().getFullYear();
+  if (compact) {
+    return (
+      <footer className={`oat-footer text-white py-4 ${className}`} style={{ backgroundColor: background }}>
+        <div className="text-center px-5">
+          <p className="text-white/50 text-xs m-0">Copyright © {startYear} - {year} {owner}. All Rights Reserved.</p>
+          {legalLinks.length > 0 && (
+            <p className="text-xs mt-2 mb-0 flex flex-wrap justify-center gap-x-4 gap-y-1">
+              {legalLinks.map(l => (
+                l.href || !LinkComponent
+                  ? <a key={l.label} href={l.href || l.to} className="oat-footer-legal underline">{l.label}</a>
+                  : <LinkComponent key={l.label} to={l.to} className="oat-footer-legal underline">{l.label}</LinkComponent>
+              ))}
+            </p>
+          )}
+          <p className="text-xs mt-2 mb-0 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {[...sisterSites(), ...SOCIAL_LINKS].map(l => (
+              <a key={l.href} href={l.href} {...external} className="oat-footer-legal underline">{l.label}</a>
+            ))}
+          </p>
+        </div>
+      </footer>
+    );
+  }
   const half = l => { const m = Math.ceil(l.length / 2); return [l.slice(0, m), l.slice(m)]; };
   // Columns share the 12-column grid; "Social Media" and "Our Sites" take the last part.
   const used = columns.reduce((n, c) => n + (c.span || 2), 0) + (extra ? 3 : 0);
