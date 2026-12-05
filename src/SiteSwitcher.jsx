@@ -25,7 +25,7 @@ import iconAi from './icons/ai.png';
 // local dev server stands for ('ofn' when it doesn't).
 // The icons are imported from src/icons/ here, so each site's build serves them from its own origin (a site
 // may refuse to show its images on another site). Header.jsx pins the band and the header together.
-const SITES = [
+export const SITES = [
   { key: 'ofn', label: 'Oatmeal Farm Network', short: 'Farm Network', href: 'https://oatmealfarmnetwork.com',
     icon: iconOfn, about: 'Farm, livestock and food-network tools for independent growers.' },
   { key: 'ofm', label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
@@ -60,7 +60,7 @@ let THIS_SITE = 'ofn';
 /** Which site this build is, for hosts the band does not recognise (a local dev server). */
 export function setThisSite(key) { THIS_SITE = key; }
 
-function currentSite() {
+export function currentSite() {
   try {
     const h = window.location.hostname;
     if (/^holiday\.|oatmealholidayvillage/i.test(h)) return 'hv';
