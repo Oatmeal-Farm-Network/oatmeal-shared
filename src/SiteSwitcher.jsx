@@ -48,8 +48,8 @@ const SITES = [
 ];
 const APP_SITES = SITES.filter(s => !s.noApp);
 const GREEN = '#3D6B34';
-// Montserrat, 14px (13px on phones), in the same 1400px row and side padding (px-5 md:px-8) as Oatmeal Farm Network's
-// header, so the band's text lines up with every site's header (owner, 2026-12-05); the page's own font is not used.
+// Montserrat, 14px (13px on phones), laid out exactly like Oatmeal Farm Network's header (padding px-5 md:px-8 on the
+// bar, the 1400px limit on the row inside it), so the band's text lines up with every site's header (owner, 2026-12-05); the page's own font is not used.
 const FONT = 'Montserrat, sans-serif';
 
 // Only on our own sites. Customer websites on their own domain, if they ever render
@@ -149,8 +149,8 @@ function Band() {
     </a>
   );
   return (
-    <div className="w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal sites">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-8 h-8 flex items-center gap-2 min-[1100px]:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
+    <div className="w-full bg-white border-b border-gray-200 px-5 md:px-8" role="navigation" aria-label="Oatmeal sites">
+      <div className="max-w-[1400px] mx-auto h-8 flex items-center gap-2 min-[1100px]:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
         {SITES.map(s => item(s, s.key === 'ai' ? 'ml-auto' : ''))}
       </div>
     </div>
@@ -174,8 +174,8 @@ function AppMenu() {
   const self = SITES.find(s => s.key === here);
   return (
     // Above the site's own sticky header (some sites give it a very high z-index), so the menu is not covered.
-    <div className="relative z-[10001] w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal apps">
-      <div ref={box} className="relative max-w-[1400px] mx-auto px-5 md:px-8 h-8 flex items-center gap-2 text-[14px] leading-none" style={{ fontFamily: FONT }}>
+    <div className="relative z-[10001] w-full bg-white border-b border-gray-200 px-5 md:px-8" role="navigation" aria-label="Oatmeal apps">
+      <div ref={box} className="relative max-w-[1400px] mx-auto h-8 flex items-center gap-2 text-[14px] leading-none" style={{ fontFamily: FONT }}>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="oatmeal-apps-menu"
           className="flex items-center gap-2 rounded-md px-2 py-1 font-semibold hover:bg-gray-100" style={{ color: GREEN }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
