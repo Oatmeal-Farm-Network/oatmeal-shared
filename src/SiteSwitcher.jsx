@@ -9,16 +9,6 @@ import iconEvents from './icons/events.png';
 import iconHv from './icons/hv.png';
 import iconGroup from './icons/group.png';
 import iconAi from './icons/ai.png';
-// Each site's own logo, the one in its header, on a light background (owner, 2026-12-05: the band shows the
-// websites' logos, every one a link). Trimmed, 96px tall (3x the 32px they show at).
-import logoOfn from './logos/ofn.png';
-import logoOfm from './logos/ofm.png';
-import logoErp from './logos/erp.png';
-import logoOatsense from './logos/oatsense.png';
-import logoEvents from './logos/events.png';
-import logoHv from './logos/hv.png';
-import logoGroup from './logos/group.png';
-import logoAi from './logos/ai.png';
 
 // The Oatmeal sites, linked together across the very top of every page.
 //
@@ -36,29 +26,29 @@ import logoAi from './logos/ai.png';
 // The icons are imported from src/icons/ here, so each site's build serves them from its own origin (a site
 // may refuse to show its images on another site). Header.jsx pins the band and the header together.
 const SITES = [
-  { key: 'ofn', logo: logoOfn, label: 'Oatmeal Farm Network', short: 'Farm Network', href: 'https://oatmealfarmnetwork.com',
+  { key: 'ofn', label: 'Oatmeal Farm Network', short: 'Farm Network', href: 'https://oatmealfarmnetwork.com',
     icon: iconOfn, about: 'Farm, livestock and food-network tools for independent growers.' },
-  { key: 'ofm', logo: logoOfm, label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
+  { key: 'ofm', label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
     icon: iconOfm, about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
   // Every Oatmeal site is on the band, each a working link (owner, 2026-12-05). `noApp`: the site has no app to
   // install yet, so /install doesn't offer it; take it off once the site has a manifest and an /install page.
-  { key: 'erp', logo: logoErp, label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', noApp: true, icon: iconErp,
+  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', noApp: true, icon: iconErp,
     about: 'Work orders, equipment, safety and KPIs for farms and food businesses.' },
-  { key: 'oatsense', logo: logoOatsense, label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', noApp: true, icon: iconOatsense,
+  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', noApp: true, icon: iconOatsense,
     about: 'Precision agriculture: fields, sensors, weather and crop health.' },
-  { key: 'events', logo: logoEvents, label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', noApp: true, icon: iconEvents,
+  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', noApp: true, icon: iconEvents,
     about: 'Shows, auctions, workshops and farm events.' },
-  { key: 'hv', logo: logoHv, label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', noApp: true,
+  { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', noApp: true,
     icon: iconHv, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
-  { key: 'group', logo: logoGroup, label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup,
+  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup,
     about: 'The company behind the Oatmeal sites.' },
   // Sits at the right-hand end of the band. `short` is shown on phones, where the full names do not fit.
-  { key: 'ai', logo: logoAi, label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmeal-ai.com',
+  { key: 'ai', label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmeal-ai.com',
     icon: iconAi, about: 'AI agents and decision tools for small and medium farms.' },
 ];
 const APP_SITES = SITES.filter(s => !s.noApp);
 const GREEN = '#3D6B34';
-// The installed app's menu bar uses Montserrat 14px; the website band shows logos (see Band).
+// Montserrat, 14px (13px on phones), in a 1200px row with 16px at each side; the page's own font is not used.
 const FONT = 'Montserrat, sans-serif';
 
 // Only on our own sites. Customer websites on their own domain, if they ever render
@@ -121,7 +111,7 @@ const apple = () => {
   try { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); } catch { return false; }
 };
 
-const BAND_HEIGHT = '45px';   // h-11 plus the bottom border (taller since the band shows logos, 2026-12-05)
+const BAND_HEIGHT = '33px';   // h-8 plus the bottom border
 
 export default function SiteSwitcher() {
   let host = '';
@@ -142,30 +132,25 @@ export default function SiteSwitcher() {
 /** The website: one line of links. */
 function Band() {
   const here = currentSite();
-  // Each site's logo, every one a link (owner, 2026-12-05). From 1024px: the logo from the site's own header,
-  // 32px tall (Oatmeal-AI.com's single-line logo 24px, so it isn't twice as wide as the rest). Phones: the
-  // square icons, since eight logos can't fit; the site you are on is marked with a ring. The name is the
-  // link's accessible name and tooltip.
-  const item = (s, extra = '') => {
-    const current = s.key === here;
-    const inner = (
-      <>
-        <img src={s.logo} alt="" className={`hidden lg:block w-auto ${s.key === 'ai' ? 'h-6' : 'h-8'}`} />
-        <img src={s.icon} alt="" width="26" height="26" className={`lg:hidden h-[26px] w-[26px] rounded ${current ? 'ring-2 ring-offset-1' : ''}`}
-          style={current ? { '--tw-ring-color': GREEN } : undefined} />
-      </>
-    );
-    return current ? (
-      <span key={s.key} className={`flex shrink-0 items-center ${extra}`} aria-current="page" title={s.label} aria-label={s.label}>{inner}</span>
-    ) : (
-      <a key={s.key} href={s.href} title={s.label} aria-label={s.label}
-        className={`flex shrink-0 items-center rounded opacity-90 hover:opacity-100 focus-visible:outline-2 ${extra}`}>{inner}</a>
-    );
-  };
+  // Each site's icon followed by its short name, all in colour and every one a link (owner, 2026-12-05: "no greyed
+  // out logos ... I like the favicon followed by the name"). The full name is the tooltip. Phones show only the
+  // icons, plus the name of the site you are on. The current site is bold and not a link.
+  const name = (s, current) => <span className={current ? '' : 'hidden min-[1100px]:inline'}>{s.short}</span>;
+  const icon = s => <img src={s.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0 rounded" />;
+  const item = (s, extra = '') => s.key === here ? (
+    <span key={s.key} className={`flex shrink-0 items-center gap-1 font-bold text-black ${extra}`} aria-current="page" title={s.label}>
+      {icon(s)}{name(s, true)}
+    </span>
+  ) : (
+    <a key={s.key} href={s.href} title={s.label} aria-label={s.label}
+      className={`flex shrink-0 items-center gap-1 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>
+      {icon(s)}{name(s)}
+    </a>
+  );
   return (
     <div className="w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal sites">
-      <div className="max-w-[1200px] mx-auto px-4 h-11 flex items-center justify-between gap-2 lg:gap-4 overflow-x-auto whitespace-nowrap">
-        {SITES.map(s => item(s))}
+      <div className="max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-2 min-[1100px]:gap-[10px] overflow-x-auto whitespace-nowrap text-[13px] sm:text-[14px] leading-none" style={{ fontFamily: FONT }}>
+        {SITES.map(s => item(s, s.key === 'ai' ? 'ml-auto' : ''))}
       </div>
     </div>
   );
@@ -189,7 +174,7 @@ function AppMenu() {
   return (
     // Above the site's own sticky header (some sites give it a very high z-index), so the menu is not covered.
     <div className="relative z-[10001] w-full bg-white border-b border-gray-200" role="navigation" aria-label="Oatmeal apps">
-      <div ref={box} className="relative max-w-[1200px] mx-auto px-4 h-11 flex items-center gap-2 text-[14px] leading-none" style={{ fontFamily: FONT }}>
+      <div ref={box} className="relative max-w-[1200px] mx-auto px-4 h-8 flex items-center gap-2 text-[14px] leading-none" style={{ fontFamily: FONT }}>
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="oatmeal-apps-menu"
           className="flex items-center gap-2 rounded-md px-2 py-1 font-semibold hover:bg-gray-100" style={{ color: GREEN }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
