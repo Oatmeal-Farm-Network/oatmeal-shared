@@ -1,6 +1,6 @@
 {
   "name": "oatmeal-shared",
-  "version": "1.11.2",
+  "version": "1.12.0",
   "description": "Procedures shared by the Oatmeal websites (Oatmeal Farm Network, Oatmeal Farmers Market, TheOatmealGroup, Oatmeal Events, Oatmeal ERP, OatSense).",
   "type": "module",
   "sideEffects": [
@@ -24,7 +24,8 @@
     "./sizedImage": "./src/sizedImage.js",
     "./useIsLoggedIn": "./src/useIsLoggedIn.js",
     "./typography.css": "./src/typography.css",
-    "./SiteFooter": "./src/SiteFooter.jsx"
+    "./SiteFooter": "./src/SiteFooter.jsx",
+    "./SiteHero": "./src/SiteHero.jsx"
   },
   "files": [
     "src",
