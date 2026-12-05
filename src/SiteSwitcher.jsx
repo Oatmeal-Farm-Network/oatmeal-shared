@@ -20,12 +20,25 @@ const SITES = [
     icon: '/images/oatmeal-apps/ofn.png', about: 'Farm, livestock and food-network tools for independent growers.' },
   { key: 'ofm', label: 'Oatmeal Farmers Market', short: 'Farmers Market', href: 'https://oatmealfarmersmarket.com',
     icon: '/images/oatmeal-apps/ofm.png', about: 'Point of sale, online store, inventory and accounting for independent retailers.' },
-  { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com',
+  // Every Oatmeal site is on the band (owner, 2026-12-04), but all except Oatmeal Farm Network, Oatmeal Farmers
+  // Market and Oatmeal-AI.com show as under construction: grey, 🚧, not a link, not offered for install. Take
+  // `construction` off a site to open it. Under construction they show their short name, so the band fits a line.
+  { key: 'erp', label: 'Oatmeal ERP', short: 'Oatmeal ERP', href: 'https://oatmealerp.com', construction: true,
+    about: 'Work orders, equipment, safety and KPIs for farms and food businesses.' },
+  { key: 'oatsense', label: 'OatSense Precision Ag', short: 'OatSense', href: 'https://oatsense.tech', construction: true,
+    about: 'Precision agriculture: fields, sensors, weather and crop health.' },
+  { key: 'events', label: 'Oatmeal Events', short: 'Oatmeal Events', href: 'https://oatmealevents.com', construction: true,
+    about: 'Shows, auctions, workshops and farm events.' },
+  { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', construction: true,
     icon: '/images/oatmeal-apps/hv.png', about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
+  { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', construction: true,
+    about: 'The company behind the Oatmeal sites.' },
   // Sits at the right-hand end of the band. `short` is shown on phones, where the full names do not fit.
   { key: 'ai', label: 'Oatmeal-AI.com', short: 'Oatmeal-AI', href: 'https://oatmeal-ai.com',
     icon: '/images/oatmeal-apps/ai.png', about: 'AI agents and decision tools for small and medium farms.' },
 ];
+const OPEN_SITES = SITES.filter(s => !s.construction);
+const UNDER_CONSTRUCTION = 'Under construction';
 const GREEN = '#3D6B34';
 // The band looks exactly as it does on oatmealai.tech: Montserrat, 14px (13px on phones), 18px apart,
 // in a 1200px row with 16px at each side. The page's own font is not used.
@@ -33,7 +46,7 @@ const FONT = 'Montserrat, sans-serif';
 
 // Only on our own sites. Customer websites on their own domain, if they ever render
 // this header, must not show Oatmeal's links.
-const OWN_HOST = /(^|\.)(oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai)\.com$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
+const OWN_HOST = /(^|\.)((oatmealfarmnetwork|oatmealfarmersmarket|oatmealholidayvillage|oatmeal-ai|oatmealerp|oatmealevents|theoatmealgroup)\.com|oatsense\.tech)$|^localhost$|^127\.0\.0\.1$|^oatmeal-(frontend|farmersmarket)/i;
 
 let THIS_SITE = 'ofn';
 /** Which site this build is, for hosts the band does not recognise (a local dev server). */
@@ -46,6 +59,10 @@ function currentSite() {
     if (/oatmealfarmersmarket/i.test(h)) return 'ofm';
     if (/oatmeal-ai/i.test(h)) return 'ai';
     if (/oatmealfarmnetwork/i.test(h)) return 'ofn';
+    if (/oatmealerp/i.test(h)) return 'erp';
+    if (/oatsense/i.test(h)) return 'oatsense';
+    if (/oatmealevents/i.test(h)) return 'events';
+    if (/theoatmealgroup/i.test(h)) return 'group';
     return THIS_SITE;
   } catch {
     return THIS_SITE;
@@ -108,9 +125,14 @@ export default function SiteSwitcher() {
 /** The website: one line of links. */
 function Band() {
   const here = currentSite();
-  const name = s => (<><span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span></>);
+  const name = s => (s.construction ? <>{s.short}</>
+    : <><span className="sm:hidden">{s.short}</span><span className="hidden sm:inline">{s.label}</span></>);
   const item = (s, extra = '') => s.key === here ? (
     <span key={s.key} className={`shrink-0 font-bold text-black ${extra}`} aria-current="true">{name(s)}</span>
+  ) : s.construction ? (
+    <span key={s.key} className={`shrink-0 cursor-default text-gray-400 ${extra}`} title={`${s.label}: ${UNDER_CONSTRUCTION.toLowerCase()}`}>
+      {name(s)} <span aria-hidden="true">🚧</span><span className="sr-only"> ({UNDER_CONSTRUCTION.toLowerCase()})</span>
+    </span>
   ) : (
     <a key={s.key} href={s.href} className={`shrink-0 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>{name(s)}</a>
   );
@@ -154,8 +176,13 @@ function AppMenu() {
           <div id="oatmeal-apps-menu" className="absolute left-2 top-full z-[100] mt-1 w-72 rounded-xl border border-gray-200 bg-white py-1 shadow-xl sm:left-5 md:left-8">
             {SITES.map(s => (s.key === here ? (
               <span key={s.key} className="flex items-center gap-3 px-3 py-2.5 text-[15px] font-bold text-black" aria-current="true">
-                <img src={s.icon} alt="" width="28" height="28" className="h-7 w-7 rounded-md" />{s.label}
+                {s.icon ? <img src={s.icon} alt="" width="28" height="28" className="h-7 w-7 rounded-md" /> : <span className="h-7 w-7" />}{s.label}
                 <span className="ml-auto text-xs font-normal text-gray-500">This app</span>
+              </span>
+            ) : s.construction ? (
+              <span key={s.key} className="flex items-center gap-3 px-3 py-2.5 text-[15px] text-gray-400">
+                <span className="flex h-7 w-7 items-center justify-center" aria-hidden="true">🚧</span>{s.label}
+                <span className="ml-auto text-xs">{UNDER_CONSTRUCTION}</span>
               </span>
             ) : (
               // A new window: on a phone with that app installed, the app opens instead.
@@ -183,7 +210,7 @@ function AppsPicker() {
   return (
     <>
       <ul className="mt-4 space-y-2">
-        {SITES.filter(s => s.key !== here).map(s => (
+        {OPEN_SITES.filter(s => s.key !== here).map(s => (
           <li key={s.key} className="flex items-center gap-3 rounded-xl border border-gray-200 p-3">
             <img src={s.icon} alt="" width="40" height="40" className="h-10 w-10 shrink-0 rounded-lg" />
             <span className="min-w-0 flex-1">
