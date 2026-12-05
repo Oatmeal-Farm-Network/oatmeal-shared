@@ -1,0 +1,114 @@
+/*
+ * Oatmeal shared typography: one set of fonts, sizes and colours for every
+ * Oatmeal website, taken from Oatmeal Farm Network.
+ *
+ * Import it in the site's main CSS right after Tailwind:
+ *     @import "tailwindcss";
+ *     @import "oatmeal-shared/typography.css";
+ *
+ * The site must load the fonts (index.html):
+ *     https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;600;700&display=swap
+ *
+ * Element defaults sit in @layer base, so a Tailwind class on an element still
+ * wins. To get the standard, do not put font, size or weight classes on
+ * headings, body text or buttons. Colour classes are fine where the background
+ * needs them (white text on a photo or a dark band).
+ */
+
+@layer base {
+  :root {
+    --oat-font-heading: 'Lora', 'Times New Roman', serif;
+    --oat-font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --oat-ink: #2c2c2c;
+    --oat-ink-muted: #555555;
+    --oat-menu-text: #ffffff;
+    --oat-menu-hover: #efae15;
+  }
+
+  body {
+    font-family: var(--oat-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--oat-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--oat-font-heading);
+    color: var(--oat-ink);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* Phone sizes first, desktop from 768px. */
+  h1 { font-size: 2rem;     line-height: 1.2;  font-weight: 700; }
+  h2 { font-size: 1.75rem;  line-height: 1.25; font-weight: 600; }
+  h3 { font-size: 1.125rem; line-height: 1.35; font-weight: 600; }
+  h4 { font-size: 1rem;     line-height: 1.4;  font-weight: 600; }
+  h5, h6 { font-size: 0.875rem; line-height: 1.4; font-weight: 600; }
+
+  @media (min-width: 768px) {
+    h1 { font-size: 2.75rem; }
+    h2 { font-size: 2.25rem; }
+  }
+
+  p, li, td, th, label, input, select, textarea {
+    font-family: var(--oat-font-body);
+  }
+
+  button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    font-family: var(--oat-font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+@layer components {
+  /* Main menu links in each site's header bar. The bar behind them is dark,
+     so the text is white on every site. */
+  .oat-menu-link {
+    font-family: var(--oat-font-heading);
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--oat-menu-text);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+  }
+  .oat-menu-link:hover,
+  .oat-menu-link:focus-visible {
+    color: var(--oat-menu-hover);
+  }
+  .oat-menu-link[aria-current="page"],
+  .oat-menu-link.active {
+    color: var(--oat-menu-hover);
+  }
+
+  /* Standard button text (for links styled as buttons). */
+  .oat-btn-text {
+    font-family: var(--oat-font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* Put a card's submit button in its lower-right corner:
+     <div class="oat-card-actions"><button type="submit">Save</button></div>
+     as the card's last child. */
+  .oat-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}
