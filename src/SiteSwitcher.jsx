@@ -26,9 +26,9 @@ import iconAiSmall from './icons/ai-60.webp';
 //
 //   On the website: a slim band of links. Each opens its site in this same tab (owner, 2026-12-05: "just open
 //     the site in the same tab instead of opening a new one"). openSite stays exported for any page that uses it.
-//   In an installed app: a ☰ "Oatmeal Apps" menu in the same place. Its links open a new
-//     window, so a phone that has the other Oatmeal app installed opens that app (each
-//     site's manifest asks for its links to open in its app: "handle_links": "preferred").
+//   In an installed app: a ☰ "Oatmeal Apps" menu in the same place. Its links also open in this
+//     same window (owner, 2026-12-05), so the other site shows inside this app rather than
+//     switching to the other installed app.
 //   /install (OatmealAppsPage): install this app, pick which of the others to install, and
 //     how to keep them together in a folder. A browser cannot install another site's app or
 //     make a home-screen folder itself, so each app has its own Install button.
@@ -204,8 +204,8 @@ function AppMenu() {
                 <span className="ml-auto text-xs font-normal text-gray-500">This app</span>
               </span>
             ) : (
-              // A new window: on a phone with that app installed, the app opens instead.
-              <a key={s.key} href={s.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}
+              // Opens in this same window (owner, 2026-12-05), like the band links.
+              <a key={s.key} href={s.href} onClick={() => setOpen(false)}
                 className="flex items-center gap-3 px-3 py-2.5 text-[15px] font-semibold no-underline hover:bg-gray-100" style={{ color: GREEN }}>
                 <img src={s.icon} alt="" width="28" height="28" className="h-7 w-7 rounded-md" />{s.label}
               </a>
