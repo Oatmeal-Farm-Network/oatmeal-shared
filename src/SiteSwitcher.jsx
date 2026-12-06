@@ -24,8 +24,8 @@ import iconAiSmall from './icons/ai-60.webp';
 
 // The Oatmeal sites, linked together across the very top of every page.
 //
-//   On the website: a slim band of links. Each opens its site in a tab of its own, or switches to the tab
-//     already showing that site (openSite).
+//   On the website: a slim band of links. Each opens its site in this same tab (owner, 2026-12-05: "just open
+//     the site in the same tab instead of opening a new one"). openSite stays exported for any page that uses it.
 //   In an installed app: a ☰ "Oatmeal Apps" menu in the same place. Its links open a new
 //     window, so a phone that has the other Oatmeal app installed opens that app (each
 //     site's manifest asks for its links to open in its app: "handle_links": "preferred").
@@ -122,7 +122,6 @@ export { nameThisTab, openSite, tabName };
 
 const BAND_HEIGHT = '33px';   // h-8 plus the bottom border
 
-// Opening each site in its own tab, or switching to it: siteTabs.js.
 
 export default function SiteSwitcher() {
   let host = '';
@@ -155,9 +154,8 @@ function Band() {
       {icon(s)}{name(s, true)}
     </span>
   ) : (
-    // Its own tab: the one already showing that site, else a new one (openSite). Without JavaScript the named
-    // target still opens it in a tab of its own.
-    <a key={s.key} href={s.href} target={tabName(s.key)} onClick={e => openSite(e, s)} title={s.label} aria-label={s.label}
+    // A plain link: the site opens in this tab. Ctrl-, Cmd- and middle-clicks still open a new tab, as the browser does.
+    <a key={s.key} href={s.href} title={s.label} aria-label={s.label}
       className={`flex shrink-0 items-center gap-1 hover:underline no-underline ${extra}`} style={{ color: GREEN }}>
       {icon(s)}{name(s)}
     </a>
