@@ -54,7 +54,7 @@ export const SITES = [
   { key: 'hv', label: 'Oatmeal Holiday Village', short: 'Holiday Village', href: 'https://www.oatmealholidayvillage.com', noApp: true,
     icon: iconHv, iconSmall: iconHvSmall, about: 'Christmas countdown, wish lists, Secret Santa, recipes and holiday music.' },
   // The social network for the food system (owner, 2026-12-05: Over The Fence Social on the band on every site).
-  { key: 'otf', label: 'Over The Fence Social', short: 'Over The Fence', href: 'https://overthefence.social', noApp: true,
+  { key: 'otf', label: 'Over The Fence Social', short: 'Over The Fence', href: 'https://www.overthefence.social', noApp: true,
     icon: iconOtf, iconSmall: iconOtfSmall, about: 'The social network for the food system: farmers, chefs and food businesses.' },
   { key: 'group', label: 'The Oatmeal Group', short: 'Oatmeal Group', href: 'https://theoatmealgroup.com', noApp: true, icon: iconGroup, iconSmall: iconGroupSmall,
     about: 'The company behind the Oatmeal sites.' },
