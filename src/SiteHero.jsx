@@ -14,6 +14,8 @@
 //     quote="The future of food is rooted in the precision of our past."
 //     LinkComponent={Link}
 //   />
+//
+// media: anything else in the photo's place (a live demo in a frame, say), same column and quote card.
 import React from 'react';
 
 const INK = '#2c2c2c';
@@ -39,6 +41,7 @@ export default function SiteHero({
   body,
   actions = [],
   image,
+  media = null,     // shown instead of the photo when given
   quote,
   children = null,   // anything else under the buttons (a small note, say)
   LinkComponent = null,
@@ -63,8 +66,9 @@ export default function SiteHero({
           {children}
         </div>
 
-        {image && (
+        {(media || image) && (
           <div className="relative pb-5 pl-5 sm:pb-6 sm:pl-6 md:pb-8 md:pl-0">
+            {media || (
             <div className="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] md:aspect-[5/4]">
               <img
                 src={image.src}
@@ -77,6 +81,7 @@ export default function SiteHero({
                 style={image.position ? { objectPosition: image.position } : undefined}
               />
             </div>
+            )}
             {quote && (
               <aside
                 className="absolute bottom-0 left-0 z-10 max-w-[11rem] sm:max-w-[12.5rem] md:max-w-[13.5rem] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 md:-bottom-3 md:-left-4"
