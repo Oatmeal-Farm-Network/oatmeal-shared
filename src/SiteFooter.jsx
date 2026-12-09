@@ -9,7 +9,8 @@
 //     columns={[{ heading: 'Site Links', links: [{ label: 'Home', to: '/' }, …] },
 //               { heading: 'Directories', links: […], split: true, span: 5 }]}   // split: two sub-columns
 //     legalLinks={[{ label: 'Privacy Policy', to: '/privacy' }, …]}
-//   />
+//     labels={{ socialMedia: 'Redes Sociales', ourSites: 'Nuestros Sitios', rightsReserved: 'Todos los derechos reservados.' }}
+//   />                                          // labels: optional, for a translated footer
 import React from 'react';
 import { SITES, currentSite } from './SiteSwitcher.jsx';
 
@@ -56,13 +57,15 @@ export default function SiteFooter({
   extra = null,          // an optional last column (a newsletter sign-up, say)
   className = 'mt-12',
   compact = false,       // signed-in pages: only the copyright line and links, as on OFN
+  labels = {},           // translated text: { socialMedia, ourSites, rightsReserved }; English when left out
 }) {
   const year = new Date().getFullYear();
+  const L = { socialMedia: 'Social Media', ourSites: 'Our Sites', rightsReserved: 'All Rights Reserved.', ...labels };
   if (compact) {
     return (
       <footer className={`oat-footer text-white py-4 ${className}`} style={{ backgroundColor: background }}>
         <div className="text-center px-5">
-          <p className="text-white/50 text-xs m-0">Copyright © {startYear} - {year} {owner}. All Rights Reserved.</p>
+          <p className="text-white/50 text-xs m-0">Copyright © {startYear} - {year} {owner}. {L.rightsReserved}</p>
           {legalLinks.length > 0 && (
             <p className="text-xs mt-2 mb-0 flex flex-wrap justify-center gap-x-4 gap-y-1">
               {legalLinks.map(l => (
@@ -102,11 +105,11 @@ export default function SiteFooter({
           {extra && <div className="lg:col-span-3">{extra}</div>}
           <div className={`${SPAN[tail] || 'lg:col-span-4'} grid grid-cols-2 gap-x-4 content-start`}>
             <div>
-              <h3 style={headingStyle}>Social Media</h3>
+              <h3 style={headingStyle}>{L.socialMedia}</h3>
               <LinkList links={SOCIAL_LINKS} />
             </div>
             <div>
-              <h3 style={headingStyle}>Our Sites</h3>
+              <h3 style={headingStyle}>{L.ourSites}</h3>
               <LinkList links={sisterSites()} />
             </div>
           </div>
@@ -114,7 +117,7 @@ export default function SiteFooter({
 
         <div className="border-t border-white/20 pt-5 text-center">
           <p className="text-white/55 text-xs tracking-wide m-0">
-            Copyright © {startYear} - {year} {owner}. All Rights Reserved.
+            Copyright © {startYear} - {year} {owner}. {L.rightsReserved}
           </p>
           {legalLinks.length > 0 && (
             <p className="text-xs mt-2 mb-0 flex flex-wrap justify-center gap-x-4 gap-y-1">
